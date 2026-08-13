@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colorado 2026 — Scott's Adventure</title>
+  <meta name="description" content="Family of seven. One RV. Nineteen days across the Rockies — Scott's Colorado Adventure 2026." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/logo.jpg" />
+</head>
+<body>
+  <header class="site-nav">
+    <a class="nav-brand" href="#top" aria-label="Colorado 2026 home">
+      <img src="assets/logo.jpg" alt="" width="36" height="36" />
+      <span>Colorado <em>2026</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#route">Route</a>
+      <a href="#map">Map</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reels">360°</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Hero">
+      <video class="hero-media" autoplay muted loop playsinline poster="assets/days/day08.jpg">
+        <source data-src="hero/IMG_0935.MP4" type="video/mp4" />
+      </video>
+      <div class="hero-veil"></div>
+      <div class="hero-copy">
+        <p class="hero-brand">Colorado 2026</p>
+        <h1>Nineteen days in the high country.</h1>
+        <p class="hero-lede">Family of seven. One RV. Real GPS, photos, and 360° film from Scott’s Colorado adventure.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#route">Explore the journey</a>
+          <a class="btn btn-ghost" href="#gallery">Browse 569 photos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section route" id="route">
+      <div class="section-head">
+        <p class="eyebrow">The route</p>
+        <h2>From Florida humidity to alpine light.</h2>
+        <p class="section-lede">Tampa to the Rockies, then west through red rock, hot springs, and home again.</p>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section class="section map-section" id="map">
+      <div class="section-head">
+        <p class="eyebrow">Where we stood</p>
+        <h2>Photo locations on the map.</h2>
+        <p class="section-lede">Every pin is a frame with GPS — click a day below to focus the trail.</p>
+      </div>
+      <div class="map-shell">
+        <div id="leaflet-map" role="img" aria-label="Map of photo GPS locations"></div>
+        <div class="map-side">
+          <iframe
+            id="roadtrip-embed"
+            title="Road trip route"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+      <div class="day-chips" id="day-chips" aria-label="Filter map by day"></div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="section-head">
+        <p class="eyebrow">The journey</p>
+        <h2>Photo &amp; video gallery.</h2>
+        <p class="section-lede">Nineteen days of stills and clips. Filter by day or open anything full-screen.</p>
+      </div>
+      <div class="gallery-filters" id="gallery-filters"></div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <section class="section reels" id="reels">
+      <div class="section-head">
+        <p class="eyebrow">Insta360</p>
+        <h2>Stand inside the day.</h2>
+        <p class="section-lede">360° clips from the road — open any one in a new tab.</p>
+      </div>
+      <div class="reels-list" id="reels-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <p class="footer-brand">Colorado 2026</p>
+      <p>Scott’s adventure · Family of 7 · RV across the Rockies</p>
+    </div>
+    <p class="footer-meta"><span id="footer-stats"></span></p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">Close</button>
+    <div class="lightbox-body">
+      <img id="lightbox-img" alt="" />
+      <video id="lightbox-video" controls playsinline></video>
+      <div class="lightbox-meta">
+        <p id="lightbox-caption"></p>
+        <p id="lightbox-day"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
