@@ -23,4 +23,8 @@ Open `http://localhost:5173`.
 
 ## Deploy
 
-Publish the `website/` folder to Netlify (or any static host). To self-host media later, copy `photos/`, `thumbnails/`, `hero/`, and `logo/` into this folder and set `mediaBase` in `data/trip.json` to `./`.
+The site is published with GitHub Pages from this folder:
+
+https://sbussom.github.io/Colorado2026/
+
+Photos and the hero video still load from the existing Netlify media host at `https://colorado2026.netlify.app/`. To self-host media later, copy `photos/`, `thumbnails/`, `hero/`, and `logo/` into this folder and set `mediaBase` in `data/trip.json` to `./`.

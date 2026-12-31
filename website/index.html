@@ -59,15 +59,16 @@
         <p class="section-lede">Every pin is a frame with GPS — click a day below to focus the trail.</p>
       </div>
       <div class="map-shell">
-        <div id="leaflet-map" role="img" aria-label="Map of photo GPS locations"></div>
-        <div class="map-side">
-          <iframe
-            id="roadtrip-embed"
-            title="Road trip route"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
+        <div class="map-frame">
+          <div id="leaflet-map" role="img" aria-label="Map of photo GPS locations"></div>
+          <p class="map-note" id="map-note" hidden>No GPS photos for this day.</p>
         </div>
+        <aside class="map-side route-card">
+          <p class="eyebrow">Driving route</p>
+          <h3>Tampa to the Rockies and back.</h3>
+          <p>The gold pins are photos with GPS. Use the day buttons to follow the trail from Florida through Colorado, Utah, and home.</p>
+          <a class="btn btn-primary" id="route-link" href="https://maps.roadtrippers.com/trips/46190000" target="_blank" rel="noopener noreferrer">Open the Roadtrippers route</a>
+        </aside>
       </div>
       <div class="day-chips" id="day-chips" aria-label="Filter map by day"></div>
     </section>

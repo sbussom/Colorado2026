@@ -74,19 +74,41 @@ function filteredPhotos(day) {
   return day ? state.photos.filter((p) => p.day === day) : state.photos;
 }
 
+function hasValidGps(photo) {
+  const lat = Number(photo.lat);
+  const lng = Number(photo.lng);
+  if (!photo.has_gps || !Number.isFinite(lat) || !Number.isFinite(lng)) return false;
+  if (lat === 0 && lng === 0) return false;
+  return lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+}
+
+function gpsPhotos(day) {
+  return filteredPhotos(day)
+    .filter(hasValidGps)
+    .slice()
+    .sort((a, b) => a.day - b.day || a.id - b.id);
+}
+
 function initMap(trip) {
   const el = document.getElementById("leaflet-map");
   state.map = L.map(el, { scrollWheelZoom: false }).setView([39.0, -106.5], 6);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-    attribution: "&copy; OpenStreetMap &copy; CARTO",
-    maxZoom: 18,
-  }).addTo(state.map);
+  // Esri World Topo needs no API key. CARTO raster tiles now watermark "API KEY REQUIRED".
+  L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+    {
+      attribution:
+        "Tiles &copy; Esri &mdash; Esri, USGS, NOAA, and the GIS User Community",
+      maxZoom: 18,
+    }
+  ).addTo(state.map);
 
   state.layer = L.layerGroup().addTo(state.map);
   plotMarkers(0);
 
-  const iframe = document.getElementById("roadtrip-embed");
-  if (iframe && trip.routeUrl) iframe.src = trip.routeUrl;
+  const routeLink = document.getElementById("route-link");
+  if (routeLink && trip.routeUrl) {
+    routeLink.href = trip.routeUrl.replace("/embedded/trips/", "/trips/");
+  }
 
   setTimeout(() => state.map.invalidateSize(), 200);
 }
@@ -94,8 +116,15 @@ function initMap(trip) {
 function plotMarkers(day) {
   if (!state.map || !state.layer) return;
   state.layer.clearLayers();
-  const pts = filteredPhotos(day).filter((p) => p.has_gps && p.lat && p.lng);
-  const bounds = [];
+  const pts = gpsPhotos(day);
+  const bounds = pts.map((p) => [p.lat, p.lng]);
+  if (bounds.length > 1) {
+    L.polyline(bounds, {
+      color: "#14281d",
+      weight: 2,
+      opacity: 0.55,
+    }).addTo(state.layer);
+  }
   pts.forEach((p) => {
     const marker = L.circleMarker([p.lat, p.lng], {
       radius: 5,
@@ -109,11 +138,13 @@ function plotMarkers(day) {
     );
     marker.on("click", () => openLightbox(p));
     marker.addTo(state.layer);
-    bounds.push([p.lat, p.lng]);
   });
+  const note = document.getElementById("map-note");
   if (bounds.length) {
+    if (note) note.hidden = true;
     state.map.fitBounds(bounds, { padding: [28, 28], maxZoom: 10 });
   } else {
+    if (note) note.hidden = false;
     state.map.setView([39.0, -106.5], 6);
   }
 }
