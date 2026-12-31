@@ -1,0 +1,363 @@
+{
+  "brand": "Colorado 2026",
+  "title": "Scott's Colorado Adventure",
+  "tagline": "Family of seven. One RV. Nineteen days across the Rockies.",
+  "dates": "June 5 \u2013 June 22, 2026",
+  "mediaBase": "https://colorado2026.netlify.app/",
+  "stats": {
+    "days": 19,
+    "media": 569,
+    "gps": 202,
+    "family": 7
+  },
+  "routeUrl": "https://maps.roadtrippers.com/embedded/trips/46190000",
+  "heroVideo": "hero/IMG_0935.MP4",
+  "heroPoster": "thumbnails/day08/IMG_0878.jpg",
+  "logo": "logo/colorado-logo.jpg",
+  "days": [
+    {
+      "day": 1,
+      "date": "Jun 5",
+      "title": "Tampa to Denver",
+      "place": "Denver",
+      "thumb": "thumbnails/day01/IMG_0721.jpg",
+      "blurb": "Wheels up from Florida \u2014 the Rockies waiting at the end of the runway.",
+      "count": 13
+    },
+    {
+      "day": 2,
+      "date": "Jun 6",
+      "title": "Denver to Estes Park",
+      "place": "Estes Park",
+      "thumb": "thumbnails/day02/IMG_0738.jpg",
+      "blurb": "The RV rolls into mountain air and the gateway to Rocky Mountain National Park.",
+      "count": 36
+    },
+    {
+      "day": 3,
+      "date": "Jun 7",
+      "title": "Estes Park",
+      "place": "Rocky Mountain NP",
+      "thumb": "thumbnails/day03/IMG_0776.jpg",
+      "blurb": "Trailheads, elk meadows, and the first big alpine views.",
+      "count": 33
+    },
+    {
+      "day": 4,
+      "date": "Jun 8",
+      "title": "Estes Park",
+      "place": "Rocky Mountain NP",
+      "thumb": "thumbnails/day04/IMG_0789.jpg",
+      "blurb": "Another full day in the high country before turning south.",
+      "count": 40
+    },
+    {
+      "day": 5,
+      "date": "Jun 9",
+      "title": "Echo Lake",
+      "place": "Echo Lake",
+      "thumb": "thumbnails/day05/IMG_0834.jpg",
+      "blurb": "Alpine water, cooler air, and a quieter stretch of road.",
+      "count": 44
+    },
+    {
+      "day": 6,
+      "date": "Jun 10",
+      "title": "Mount Blue Sky to Glenwood",
+      "place": "Mount Blue Sky",
+      "thumb": "thumbnails/day06/IMG_0850.jpg",
+      "blurb": "One of America's highest paved roads, then west toward the Colorado River.",
+      "count": 15
+    },
+    {
+      "day": 7,
+      "date": "Jun 11",
+      "title": "Glenwood to Moab",
+      "place": "Moab",
+      "thumb": "thumbnails/day07/IMG_0861.jpg",
+      "blurb": "Through Glenwood Canyon and Cisco \u2014 red rock country arrives.",
+      "count": 11
+    },
+    {
+      "day": 8,
+      "date": "Jun 12",
+      "title": "Moab to Ouray",
+      "place": "Ouray",
+      "thumb": "thumbnails/day08/IMG_0878.jpg",
+      "blurb": "Arches and desert light give way to the Switzerland of America.",
+      "count": 18
+    },
+    {
+      "day": 9,
+      "date": "Jun 13",
+      "title": "Ouray",
+      "place": "Ouray",
+      "thumb": "thumbnails/day09/IMG_0901.jpg",
+      "blurb": "Hot springs, box canyons, and San Juan peaks on every horizon.",
+      "count": 33
+    },
+    {
+      "day": 10,
+      "date": "Jun 14",
+      "title": "San Juan Mountains",
+      "place": "San Juans",
+      "thumb": "thumbnails/day10/IMG_0921.jpg",
+      "blurb": "Jeep country and high passes \u2014 the family deep in the mountains.",
+      "count": 27
+    },
+    {
+      "day": 11,
+      "date": "Jun 15",
+      "title": "Black Canyon & Gunnison",
+      "place": "Gunnison Country",
+      "thumb": "thumbnails/day11/IMG_0957.jpg",
+      "blurb": "Sheer walls and wide valleys as the route swings northeast.",
+      "count": 21
+    },
+    {
+      "day": 12,
+      "date": "Jun 16",
+      "title": "Crested Butte Country",
+      "place": "Crested Butte",
+      "thumb": "thumbnails/day12/IMG_1022.jpg",
+      "blurb": "Wildflower towns and long golden evenings.",
+      "count": 17
+    },
+    {
+      "day": 13,
+      "date": "Jun 17",
+      "title": "Central Rockies",
+      "place": "Central Colorado",
+      "thumb": "thumbnails/day13/IMG_1051.jpg",
+      "blurb": "Scenic byways and one more stretch of high-country calm.",
+      "count": 19
+    },
+    {
+      "day": 14,
+      "date": "Jun 18",
+      "title": "Toward the Front Range",
+      "place": "Colorado Springs",
+      "thumb": "thumbnails/day14/IMG_1088.jpg",
+      "blurb": "Leaving the western slope \u2014 Pikes Peak country ahead.",
+      "count": 9
+    },
+    {
+      "day": 15,
+      "date": "Jun 19",
+      "title": "Front Range",
+      "place": "Denver Metro",
+      "thumb": "thumbnails/day15/IMG_1093.jpg",
+      "blurb": "Last Colorado miles before the long turn home.",
+      "count": 6
+    },
+    {
+      "day": 16,
+      "date": "Jun 20",
+      "title": "Heading Home",
+      "place": "On the Road",
+      "thumb": "thumbnails/day16/IMG_1104.jpg",
+      "blurb": "The RV points east with a camera roll full of mountains.",
+      "count": 21
+    },
+    {
+      "day": 17,
+      "date": "Jun 21",
+      "title": "The Long Drive",
+      "place": "En Route",
+      "thumb": "thumbnails/day17/IMG_1074.jpg",
+      "blurb": "Highway days, snack rotations, and trip stories on loop.",
+      "count": 71
+    },
+    {
+      "day": 18,
+      "date": "Jun 22",
+      "title": "Almost Home",
+      "place": "En Route",
+      "thumb": "thumbnails/day18/IMG_0998.jpg",
+      "blurb": "The biggest media day \u2014 everyone still shooting.",
+      "count": 112
+    },
+    {
+      "day": 19,
+      "date": "Jul 6",
+      "title": "Epilogue",
+      "place": "Home",
+      "thumb": "thumbnails/day19/Snapshot_202606157_110632.jpg",
+      "blurb": "A few last frames after the dust settled.",
+      "count": 23
+    }
+  ],
+  "videos": [
+    {
+      "day": "June 5",
+      "clips": [
+        {
+          "label": "6/5",
+          "url": "https://cloud-va.insta360.com/share/va/4Q0B7c8a8L968I8N1021284352"
+        }
+      ]
+    },
+    {
+      "day": "June 6",
+      "clips": [
+        {
+          "label": "6/6",
+          "url": "https://cloud-va.insta360.com/share/va/4Q0y7n839T0T1Z479788094464"
+        }
+      ]
+    },
+    {
+      "day": "June 7",
+      "clips": [
+        {
+          "label": "6/7 - 1",
+          "url": "https://cloud-va.insta360.com/share/va/4W037B8m9909303L8535964672"
+        },
+        {
+          "label": "6/7 - 2",
+          "url": "https://cloud-va.insta360.com/share/va/4A0x7M8y9A097A5G2413106176"
+        },
+        {
+          "label": "6/7 - 3",
+          "url": "https://cloud-va.insta360.com/share/va/4a0p7J8R9n8J2m1b9205361664"
+        },
+        {
+          "label": "6/7 - 4",
+          "url": "https://cloud-va.insta360.com/share/va/4l0N7S8n9b8g5c9H1403708416"
+        }
+      ]
+    },
+    {
+      "day": "June 8",
+      "clips": [
+        {
+          "label": "6/8 - 1",
+          "url": "https://cloud-va.insta360.com/share/va/4U0i8W8f2O0F8L0x9486831616"
+        },
+        {
+          "label": "6/8 - 2",
+          "url": "https://cloud-va.insta360.com/share/va/4k018F842U1R0M2o8278501376"
+        },
+        {
+          "label": "6/8 - 3",
+          "url": "https://cloud-va.insta360.com/share/va/4O0h8W8d2e1e1q306369909760"
+        }
+      ]
+    },
+    {
+      "day": "June 9",
+      "clips": [
+        {
+          "label": "6/9 - 1",
+          "url": "https://cloud-va.insta360.com/share/va/4d0P87862E0c4v1T4077210624"
+        },
+        {
+          "label": "6/9 - 2",
+          "url": "https://cloud-va.insta360.com/share/va/4I068D8g2T0g667H8926532608"
+        }
+      ]
+    },
+    {
+      "day": "June 10",
+      "clips": [
+        {
+          "label": "6/10 - 1",
+          "url": "https://cloud-va.insta360.com/share/va/4P0O8Y8s179p9U4O0028579840"
+        },
+        {
+          "label": "6/10 - 2",
+          "url": "https://cloud-va.insta360.com/share/va/4L0c898S2m0r1U4y6925211648"
+        },
+        {
+          "label": "6/10 - 3",
+          "url": "https://cloud-va.insta360.com/share/va/410y8A8B2o0O3V1U1924932608"
+        }
+      ]
+    },
+    {
+      "day": "June 11",
+      "clips": [
+        {
+          "label": "6/11 - 1",
+          "url": "https://cloud-va.insta360.com/share/va/4i0F8s8F1K9Z4H361859290112"
+        },
+        {
+          "label": "6/11 - 2",
+          "url": "https://cloud-va.insta360.com/share/va/480y8a8N1c9r6L5u2429348864"
+        },
+        {
+          "label": "6/11 - 3",
+          "url": "https://cloud-va.insta360.com/share/va/4m0f8v8l1q9D8T058671367168"
+        }
+      ]
+    },
+    {
+      "day": "June 12",
+      "clips": [
+        {
+          "label": "6/12 - 1",
+          "url": "https://cloud-va.insta360.com/share/va/4u0g8S8S1b8J3c7G8090741760"
+        },
+        {
+          "label": "6/12 - 2",
+          "url": "https://cloud-va.insta360.com/share/va/4b0E8N8D1y8l6p6e2112235520"
+        },
+        {
+          "label": "6/12 - 3",
+          "url": "https://cloud-va.insta360.com/share/va/4P0D8X8p1A8O9T3E7665421312"
+        },
+        {
+          "label": "6/12 - 4",
+          "url": "https://cloud-va.insta360.com/share/va/4H0k8v891V9U1E2A8460120064"
+        },
+        {
+          "label": "6/12 - 5",
+          "url": "https://cloud-va.insta360.com/share/va/440e8Y8t1c9h2z4Q7154724864"
+        }
+      ]
+    },
+    {
+      "day": "June 13",
+      "clips": [
+        {
+          "label": "6/13 - 1",
+          "url": "https://cloud-va.insta360.com/share/va/4V0K8f8B1c7U8u0F0962899968"
+        },
+        {
+          "label": "6/13 - 2",
+          "url": "https://cloud-va.insta360.com/share/va/4I0w8y8t1X8v0R6h3945760771"
+        },
+        {
+          "label": "6/13 - 3",
+          "url": "https://cloud-va.insta360.com/share/va/4C0f8C821o851J9H7580480512"
+        }
+      ]
+    },
+    {
+      "day": "June 14",
+      "clips": [
+        {
+          "label": "6/14 - 1",
+          "url": "https://cloud-va.insta360.com/share/va/4L0v8b8Q12741z4a7800719360"
+        },
+        {
+          "label": "6/14 - 2",
+          "url": "https://cloud-va.insta360.com/share/va/4g0R8y8Y1Y7H3a789477295104"
+        },
+        {
+          "label": "6/14 - 3",
+          "url": "https://cloud-va.insta360.com/share/va/4M018p8W1Z7r6D0w7626461184"
+        }
+      ]
+    },
+    {
+      "day": "June 16",
+      "clips": [
+        {
+          "label": "6/16",
+          "url": "https://cloud-va.insta360.com/share/va/4K0Q89831c6M8u826961143808"
+        }
+      ]
+    }
+  ]
+}
