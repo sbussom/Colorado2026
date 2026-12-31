@@ -5,7 +5,6 @@ const state = {
   photos: [],
   activeDay: 0,
   map: null,
-  routeMap: null,
   markers: [],
   layer: null,
 };
@@ -129,32 +128,8 @@ function initMap(trip) {
 
   state.layer = L.layerGroup().addTo(state.map);
   plotMarkers(0);
-  initRouteMap();
 
-  setTimeout(() => {
-    state.map.invalidateSize();
-    state.routeMap?.invalidateSize();
-  }, 200);
-}
-
-function initRouteMap() {
-  const el = document.getElementById("route-map");
-  if (!el) return;
-  state.routeMap = L.map(el, { scrollWheelZoom: false }).setView([39.0, -105.8], 7);
-  addTopoLayer(state.routeMap);
-
-  const pts = gpsPhotos(0);
-  const bounds = pts.map((p) => [p.lat, p.lng]);
-  if (bounds.length > 1) {
-    L.polyline(bounds, {
-      color: "#c9a227",
-      weight: 4,
-      opacity: 0.95,
-    }).addTo(state.routeMap);
-  }
-  if (bounds.length) {
-    state.routeMap.fitBounds(bounds, { padding: [24, 24], maxZoom: 7 });
-  }
+  setTimeout(() => state.map.invalidateSize(), 200);
 }
 
 function plotMarkers(day) {
