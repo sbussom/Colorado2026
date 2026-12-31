@@ -5,6 +5,7 @@ const state = {
   photos: [],
   activeDay: 0,
   map: null,
+  routeMap: null,
   markers: [],
   layer: null,
 };
@@ -82,16 +83,34 @@ function hasValidGps(photo) {
   return lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
 }
 
+// Colorado, plus the Moab stretch of the same mountain loop. Florida stays off this map.
+const COLORADO_TRIP = {
+  south: 36.9,
+  north: 41.1,
+  west: -109.9,
+  east: -101.9,
+};
+
+function inColoradoTrip(photo) {
+  if (!hasValidGps(photo)) return false;
+  const lat = Number(photo.lat);
+  const lng = Number(photo.lng);
+  return (
+    lat >= COLORADO_TRIP.south &&
+    lat <= COLORADO_TRIP.north &&
+    lng >= COLORADO_TRIP.west &&
+    lng <= COLORADO_TRIP.east
+  );
+}
+
 function gpsPhotos(day) {
   return filteredPhotos(day)
-    .filter(hasValidGps)
+    .filter(inColoradoTrip)
     .slice()
     .sort((a, b) => a.day - b.day || a.id - b.id);
 }
 
-function initMap(trip) {
-  const el = document.getElementById("leaflet-map");
-  state.map = L.map(el, { scrollWheelZoom: false }).setView([39.0, -106.5], 6);
+function addTopoLayer(map) {
   // Esri World Topo needs no API key. CARTO raster tiles now watermark "API KEY REQUIRED".
   L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
@@ -100,17 +119,42 @@ function initMap(trip) {
         "Tiles &copy; Esri &mdash; Esri, USGS, NOAA, and the GIS User Community",
       maxZoom: 18,
     }
-  ).addTo(state.map);
+  ).addTo(map);
+}
+
+function initMap(trip) {
+  const el = document.getElementById("leaflet-map");
+  state.map = L.map(el, { scrollWheelZoom: false }).setView([39.0, -105.8], 7);
+  addTopoLayer(state.map);
 
   state.layer = L.layerGroup().addTo(state.map);
   plotMarkers(0);
+  initRouteMap();
 
-  const routeLink = document.getElementById("route-link");
-  if (routeLink && trip.routeUrl) {
-    routeLink.href = trip.routeUrl.replace("/embedded/trips/", "/trips/");
+  setTimeout(() => {
+    state.map.invalidateSize();
+    state.routeMap?.invalidateSize();
+  }, 200);
+}
+
+function initRouteMap() {
+  const el = document.getElementById("route-map");
+  if (!el) return;
+  state.routeMap = L.map(el, { scrollWheelZoom: false }).setView([39.0, -105.8], 7);
+  addTopoLayer(state.routeMap);
+
+  const pts = gpsPhotos(0);
+  const bounds = pts.map((p) => [p.lat, p.lng]);
+  if (bounds.length > 1) {
+    L.polyline(bounds, {
+      color: "#c9a227",
+      weight: 4,
+      opacity: 0.95,
+    }).addTo(state.routeMap);
   }
-
-  setTimeout(() => state.map.invalidateSize(), 200);
+  if (bounds.length) {
+    state.routeMap.fitBounds(bounds, { padding: [24, 24], maxZoom: 7 });
+  }
 }
 
 function plotMarkers(day) {
@@ -142,10 +186,15 @@ function plotMarkers(day) {
   const note = document.getElementById("map-note");
   if (bounds.length) {
     if (note) note.hidden = true;
-    state.map.fitBounds(bounds, { padding: [28, 28], maxZoom: 10 });
+    state.map.fitBounds(bounds, { padding: [28, 28], maxZoom: day ? 10 : 7 });
   } else {
-    if (note) note.hidden = false;
-    state.map.setView([39.0, -106.5], 6);
+    if (note) {
+      note.hidden = false;
+      note.textContent = day
+        ? "No Colorado GPS photos for this day."
+        : "No GPS photos for this day.";
+    }
+    state.map.setView([39.0, -105.8], 7);
   }
 }
 
