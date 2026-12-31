@@ -56,7 +56,7 @@ a {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.9rem 1.4rem;
-  background: linear-gradient(180deg, rgba(11, 23, 17, 0.72), rgba(11, 23, 17, 0));
+  background: rgba(11, 23, 17, 0.92);
   color: var(--snow);
   mix-blend-mode: normal;
 }
@@ -106,6 +106,15 @@ a {
   align-items: end;
   overflow: hidden;
   color: var(--snow);
+}
+
+.hero-later {
+  min-height: min(72svh, 640px);
+  margin-top: 3.5rem;
+}
+
+.map-hero {
+  padding-top: 6.5rem;
 }
 
 .hero-media {
@@ -307,6 +316,12 @@ a {
   border-radius: var(--radius);
   background: #d5dde3;
   box-shadow: var(--shadow);
+}
+
+.map-hero #leaflet-map,
+.map-hero .map-side,
+.map-hero .map-side iframe {
+  height: min(62svh, 560px);
 }
 
 .map-note {
@@ -544,10 +559,21 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .map-hero {
+    padding-top: 5.4rem;
+  }
+
   #leaflet-map,
   .map-side,
-  .map-side iframe {
+  .map-side iframe,
+  .map-hero #leaflet-map,
+  .map-hero .map-side,
+  .map-hero .map-side iframe {
     height: 300px;
+  }
+
+  .hero-later {
+    min-height: 420px;
   }
 
   .timeline li {
