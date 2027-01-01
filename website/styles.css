@@ -343,6 +343,44 @@ a {
   display: none;
 }
 
+.featured-reel {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #14281d;
+  color: var(--snow);
+  box-shadow: var(--shadow);
+}
+
+.featured-reel img {
+  width: 100%;
+  height: 148px;
+  object-fit: cover;
+}
+
+.featured-reel-copy {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem 0.9rem 0;
+}
+
+.featured-reel-copy .eyebrow {
+  color: var(--aspen);
+}
+
+.featured-reel-copy strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.featured-reel-copy span:last-child {
+  color: rgba(242, 246, 248, 0.82);
+}
+
 .day-chips {
   display: flex;
   flex-wrap: wrap;
@@ -574,6 +612,18 @@ a {
 
   .hero-later {
     min-height: 420px;
+  }
+
+  .featured-reel {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-reel img {
+    height: 180px;
+  }
+
+  .featured-reel-copy {
+    padding: 0 1rem 1rem;
   }
 
   .timeline li {

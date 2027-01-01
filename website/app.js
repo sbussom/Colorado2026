@@ -225,6 +225,12 @@ function renderGalleryFull() {
     .join("");
 }
 
+function renderFeaturedReel(trip) {
+  const link = document.getElementById("featured-reel");
+  const clip = trip.videos?.find((day) => day.day === "June 7")?.clips?.[0];
+  if (link && clip?.url) link.href = clip.url;
+}
+
 function renderReels(trip) {
   const root = document.getElementById("reels-list");
   root.innerHTML = (trip.videos || [])
@@ -310,6 +316,7 @@ async function main() {
     renderGallery(day);
   });
   renderGallery(0);
+  renderFeaturedReel(trip);
   renderReels(trip);
   renderFooter(trip);
   wireLightbox();
