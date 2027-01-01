@@ -1,0 +1,25 @@
+{
+  "total_events": 60,
+  "by_state": {
+    "OK": 8,
+    "AL": 7,
+    "IA": 6,
+    "TX": 6,
+    "KS": 6,
+    "MS": 4,
+    "ND": 3,
+    "WI": 3,
+    "OH": 3,
+    "IL": 2,
+    "MI": 2,
+    "IN": 2,
+    "MN": 2,
+    "KY": 1,
+    "LA": 1,
+    "MO": 1,
+    "NE": 1,
+    "TN": 1,
+    "SD": 1
+  },
+  "html": "/workspace/f5-tornado-map/index.html"
+}
